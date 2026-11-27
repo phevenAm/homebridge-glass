@@ -190,7 +190,12 @@ body.hb-has-picture app-layout {
     width: auto !important;
     max-width: none !important;
     overflow: visible !important;
+    padding: 0 !important; /* Homebridge adds padding when the menu "expands" on hover */
+    margin: 0 !important;
   }
+  /* the menu must not move or resize when the pointer is over it */
+  html body #sidebar,
+  html body #sidebar * { transition: none !important; }
   html body #sidebar .link-row:hover { background: var(--hb-line) !important; }
   html body #sidebar .link-row.active,
   html body #sidebar .link-row.active:hover {
