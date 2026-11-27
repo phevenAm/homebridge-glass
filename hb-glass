@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Homebridge Glass theme for the Homebridge Raspberry Pi image.
+#
+#   sudo ./hb-glass install                     add the theme (or update it)
+#   sudo ./hb-glass uninstall                   remove the theme
+#   sudo ./hb-glass picture dashboard off|on    picture behind the dashboard
+#   sudo ./hb-glass picture login off|on        picture behind the sign-in page
+#
+# The theme is added by nginx (the web server in front of the Homebridge UI).
+# Homebridge itself is not changed. Pictures come from Homebridge > Settings > Wallpaper.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+SITE="${HB_GLASS_SITE:-/etc/nginx/sites-available/homebridge.local}"
+WWW="${HB_GLASS_WWW:-/usr/share/nginx/html/hb-glass}"
+CONF_DIR="${HB_GLASS_CONF_DIR:-/etc/nginx/hb-glass}"
+NGINX="${HB_GLASS_NGINX:-nginx}"
+RELOAD="${HB_GLASS_RELOAD:-systemctl reload nginx}"
+BACKUP="$CONF_DIR/site.before-hb-glass"
+PICTURE='url("/hb-glass/wallpaper.jpg")'
+
+say() { printf '%s\n' "$*"; }
+fail() { say "Stopped: $*"; exit 1; }
+need_root() { [ "$(id -u)" -eq 0 ] || fail "run it with sudo, for example:  sudo $0 $*"; }
+
+nginx_ok() { $NGINX -t >/dev/null 2>&1; }
+
+copy_files() {
+  mkdir -p "$WWW/fonts"
+  cp "$HERE/www/hb-glass.css" "$HERE/www/dark-art.webp" "$WWW/"
+  cp "$HERE/www/fonts/"* "$WWW/fonts/"
+  # keep your settings when updating
+  [ -f "$WWW/settings.css" ] || cp "$HERE/www/settings.example.css" "$WWW/settings.css"
+  chmod -R a+rX "$WWW"
+}
+
+do_install() {
+  need_root install
+  [ -f "$SITE" ] || fail "can't find $SITE. This is made for the Homebridge Raspberry Pi image."
+  $NGINX -V 2>&1 | grep -q http_sub_module || fail "this nginx can't add a stylesheet (http_sub_module is missing)."
+  nginx_ok || fail "nginx already has a problem before any change. Run 'sudo nginx -t' to see it."
+
+  copy_files
+  mkdir -p "$CONF_DIR"
+  sed "s#/usr/share/nginx/html/hb-glass/#$WWW/#" "$HERE/nginx/hb-glass-server.conf" > "$CONF_DIR/server.conf"
+  cp "$HERE/nginx/hb-glass-inject.conf" "$CONF_DIR/inject.conf"
+
+  if grep -q "hb-glass" "$SITE"; then
+    say "nginx was already set up for the theme. Theme files updated."
+  else
+    grep -qE '^[[:space:]]*location / \{' "$SITE" || fail "can't find 'location / {' in $SITE"
+    cp "$SITE" "$BACKUP"
+    awk -v srv="  include $CONF_DIR/server.conf;" -v inj="    include $CONF_DIR/inject.conf;" '
+      !done && /^[[:space:]]*location \/ \{/ { print srv; print; print inj; done = 1; next }
+      { print }' "$BACKUP" > "$SITE"
+  fi
+
+  if nginx_ok; then
+    $RELOAD
+    say "Done. Refresh the Homebridge page in your browser."
+  else
+    [ -f "$BACKUP" ] && cp "$BACKUP" "$SITE"
+    fail "nginx didn't accept the change, so everything was put back as it was."
+  fi
+}
+
+do_uninstall() {
+  need_root uninstall
+  local saved
+  saved="$(mktemp)"
+  cp "$SITE" "$saved"
+  grep -v "hb-glass" "$saved" > "$SITE" || true
+  if nginx_ok; then
+    $RELOAD
+    rm -rf "$CONF_DIR" "$WWW" "$saved"
+    say "Theme removed. Refresh the Homebridge page in your browser."
+  else
+    cp "$saved" "$SITE"
+    fail "nginx didn't accept the change, so it was put back as it was."
+  fi
+}
+
+do_picture() {
+  need_root picture "$@"
+  local where="${1:-}" state="${2:-}" var value
+  case "$where" in
+    dashboard) var="--hb-dashboard-picture" ;;
+    login) var="--hb-login-picture" ;;
+    *) fail "say 'dashboard' or 'login', for example:  sudo $0 picture dashboard off" ;;
+  esac
+  case "$state" in
+    on) value="$PICTURE" ;;
+    off) value="none" ;;
+    *) fail "say 'on' or 'off', for example:  sudo $0 picture $where off" ;;
+  esac
+  [ -f "$WWW/settings.css" ] || fail "the theme isn't installed yet. Run:  sudo $0 install"
+  sed -i -E "s#^([[:space:]]*$var:).*\$#\1 $value;#" "$WWW/settings.css"
+  say "Picture behind the $where is now $state. Refresh the page in your browser."
+}
+
+case "${1:-}" in
+  install) do_install ;;
+  uninstall) do_uninstall ;;
+  picture) shift; do_picture "$@" ;;
+  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

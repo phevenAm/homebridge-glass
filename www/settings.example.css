@@ -1,0 +1,15 @@
+/*
+ * Homebridge Glass - your settings.
+ * Change a line, save, then refresh the page in your browser.
+ *
+ * Pictures: upload one in Homebridge > Settings > Wallpaper.
+ * It shows behind the glass on the sign-in page and the dashboard.
+ * With no wallpaper uploaded you get the plain colours.
+ */
+body {
+  /* Dashboard picture. To turn it off, change the line to:  --hb-dashboard-picture: none;  */
+  --hb-dashboard-picture: url("/hb-glass/wallpaper.jpg");
+
+  /* Sign-in page picture. To turn it off, change the line to:  --hb-login-picture: none;  */
+  --hb-login-picture: url("/hb-glass/wallpaper.jpg");
+}

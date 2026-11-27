@@ -1,0 +1,386 @@
+/*
+ * Homebridge Glass - a frosted glass theme for the Homebridge UI (v5).
+ * Light: plain whitesmoke with white glass. Dark: navy with colourful artwork
+ * behind dark glass. Deep purple for accents.
+ * Optional picture: upload one in Homebridge > Settings > Wallpaper.
+ * Your own switches live in settings.css (loaded after this file).
+ *
+ * Covers: the shell (background, sidebar), the sign-in page and the Status page.
+ */
+
+/* ---------- Font (Poppins, SIL Open Font License, see fonts/OFL.txt) ---------- */
+@font-face { font-family: "HB Poppins"; font-weight: 400; font-display: swap; src: url("fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "HB Poppins"; font-weight: 500; font-display: swap; src: url("fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "HB Poppins"; font-weight: 600; font-display: swap; src: url("fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+
+/* ---------- Colours ---------- */
+body {
+  --hb-whitesmoke: #f5f5f5;
+  --hb-deep-purple: #4b1d95;
+
+  --hb-page: var(--hb-whitesmoke);
+  --hb-text: #1d1430;
+  --hb-muted: rgba(29, 20, 48, 0.58);
+  --hb-accent: var(--hb-deep-purple);
+  --hb-accent-text: var(--hb-whitesmoke);
+
+  --hb-panel: rgba(255, 255, 255, 0.30);
+  --hb-card: rgba(255, 255, 255, 0.78);
+  --hb-card-hover: rgba(255, 255, 255, 0.95);
+  --hb-edge: rgba(255, 255, 255, 0.95);
+  --hb-card-edge: rgba(29, 20, 48, 0.07);
+  --hb-card-shadow: 0 1px 2px rgba(45, 20, 90, 0.05), 0 8px 24px rgba(45, 20, 90, 0.06);
+  --hb-line: rgba(75, 29, 149, 0.10);
+  --hb-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%);
+  --hb-shadow: 0 1px 2px rgba(45, 20, 90, 0.06), 0 12px 32px rgba(45, 20, 90, 0.10);
+  --hb-input: rgba(255, 255, 255, 0.7);
+  --hb-terminal: rgba(28, 26, 38, 0.92);
+
+  --hb-blur: blur(22px) saturate(150%);
+  --hb-radius-panel: 28px;
+  --hb-radius-card: 20px;
+  --hb-font: "HB Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Pictures (see settings.css). An uploaded wallpaper covers the artwork. */
+  --hb-dashboard-picture: url("/hb-glass/wallpaper.jpg");
+  --hb-login-picture: url("/hb-glass/wallpaper.jpg");
+  --hb-art: none;
+}
+
+body.dark-mode {
+  --hb-page: #070a17;
+  --hb-art: url("dark-art.webp");
+  --hb-text: var(--hb-whitesmoke);
+  --hb-muted: rgba(245, 245, 245, 0.64);
+  --hb-accent: #6a35d0;
+  --hb-accent-text: var(--hb-whitesmoke);
+
+  --hb-panel: rgba(16, 18, 38, 0.30);
+  --hb-card: rgba(255, 255, 255, 0.07);
+  --hb-card-hover: rgba(255, 255, 255, 0.13);
+  --hb-edge: rgba(255, 255, 255, 0.16);
+  --hb-line: rgba(255, 255, 255, 0.09);
+  --hb-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%);
+  --hb-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 20px 50px rgba(0, 0, 0, 0.40);
+  --hb-input: rgba(255, 255, 255, 0.08);
+  --hb-terminal: rgba(5, 6, 15, 0.55);
+  --hb-card-edge: rgba(255, 255, 255, 0.12);
+  --hb-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+  --hb-blur: blur(30px) saturate(140%);
+}
+
+/* ---------- Page background ---------- */
+html, body {
+  background: var(--hb-page) !important;
+}
+body {
+  color: var(--hb-text);
+}
+app-layout {
+  display: flow-root; /* stops the panel's top margin leaking out as a plain strip */
+  min-height: 100vh;
+  background:
+    var(--hb-dashboard-picture) center / cover fixed no-repeat,
+    var(--hb-art) center / cover fixed no-repeat,
+    var(--hb-page);
+}
+
+/* ---------- Glass helper look ---------- */
+.login-card,
+#sidebar,
+app-layout > .content {
+  -webkit-backdrop-filter: var(--hb-blur);
+  backdrop-filter: var(--hb-blur);
+}
+
+/* ---------- Sidebar: floating glass pill (desktop) ---------- */
+@media (min-width: 768px) {
+  #sidebar {
+    top: 16px !important;
+    left: 16px !important;
+    height: calc(100vh - 32px) !important;
+    border-radius: 32px !important;
+    background: var(--hb-sheen), var(--hb-panel) !important;
+    border: 1px solid var(--hb-edge) !important;
+    box-shadow: var(--hb-shadow) !important;
+    overflow: hidden !important;
+  }
+  #sidebar .header {
+    background: transparent !important;
+  }
+  app-layout > .content {
+    margin: 16px 16px 16px 92px !important;
+    height: calc(100vh - 32px) !important;
+    overflow-y: auto;
+    padding: 28px 28px 16px !important;
+    border-radius: var(--hb-radius-panel);
+    background: var(--hb-sheen), var(--hb-panel);
+    border: 1px solid var(--hb-edge);
+    box-shadow: var(--hb-shadow);
+  }
+}
+
+/* phone top bar */
+html body .m-header {
+  background: var(--hb-sheen), var(--hb-panel) !important;
+  -webkit-backdrop-filter: var(--hb-blur);
+  backdrop-filter: var(--hb-blur);
+  border-bottom: 1px solid var(--hb-edge);
+}
+html body .m-header .hb-logo-text-mobile,
+html body .m-header .hamburger-icon {
+  color: var(--hb-text) !important;
+}
+html body .m-header .hamburger-icon span {
+  background: var(--hb-text) !important;
+}
+html body .m-header .hb-logo-img {
+  background: var(--hb-deep-purple);
+  border-radius: 50%;
+  padding: 5px;
+}
+@media (max-width: 767.98px) {
+  html body #sidebar {
+    background: var(--hb-sheen), var(--hb-panel) !important;
+  }
+}
+
+#sidebar .link-row {
+  color: var(--hb-muted) !important;
+  background: transparent !important;
+}
+#sidebar .link-row .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+#sidebar .link-row .title {
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-weight: 500;
+}
+#sidebar .link-row:hover .icon {
+  background: var(--hb-card-hover);
+  color: var(--hb-text);
+}
+#sidebar .link-row.active .icon {
+  background: var(--hb-accent) !important;
+  color: var(--hb-accent-text) !important;
+  box-shadow: 0 6px 16px rgba(75, 29, 149, 0.35);
+}
+html body #sidebar .link-wrapper .link .link-row.active i {
+  color: var(--hb-accent-text) !important;
+}
+/* the white Homebridge logo sits in a deep purple circle so it shows in light mode */
+#sidebar .hb-logo-img {
+  background: var(--hb-deep-purple);
+  border-radius: 50%;
+  padding: 6px;
+  width: 38px !important;
+  height: 38px !important;
+}
+#sidebar .hb-logo-text {
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-weight: 600;
+}
+
+/* ---------- Status page ---------- */
+app-status h3.primary-text {
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+/* lock / unlock layout buttons */
+app-status .btn-elegant {
+  background: var(--hb-card) !important;
+  color: var(--hb-text) !important;
+  border: 1px solid var(--hb-edge) !important;
+  box-shadow: none !important;
+}
+app-status .btn-group .btn-elegant:first-child { border-radius: 999px 0 0 999px !important; }
+app-status .btn-group .btn-elegant:last-child { border-radius: 0 999px 999px 0 !important; }
+app-status .btn-elegant:hover { background: var(--hb-card-hover) !important; }
+
+/* widget cards */
+app-status gridster {
+  background: transparent !important;
+}
+app-status gridster-item.widget-item {
+  background: var(--hb-sheen), var(--hb-card) !important;
+  border: 1px solid var(--hb-card-edge);
+  border-radius: var(--hb-radius-card) !important;
+  box-shadow: var(--hb-card-shadow) !important;
+  color: var(--hb-text) !important;
+}
+app-status gridster-item .drag-handler {
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding-left: 14px !important;
+  padding-top: 12px !important;
+}
+app-status .widget-value {
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-weight: 500;
+}
+app-status .grey-text,
+app-status .widget-value-label,
+app-status .hb-status-item .small,
+app-status small {
+  color: var(--hb-muted) !important;
+}
+app-status .hb-status-item {
+  color: var(--hb-text) !important;
+  border-radius: 14px;
+}
+app-status button.hb-status-item:hover {
+  background: var(--hb-card-hover) !important;
+}
+app-status .hb-widget-chart-background {
+  border-radius: 0 0 var(--hb-radius-card) var(--hb-radius-card);
+}
+
+/* system information table */
+app-status .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--hb-text);
+  color: var(--hb-text) !important;
+}
+app-status .table td,
+app-status .table th {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: var(--hb-line) !important;
+}
+app-status .table td:first-child { color: var(--hb-text) !important; }
+app-status .table td + td { color: var(--hb-muted) !important; }
+
+/* QR codes sit on a whitesmoke tile so they always scan */
+app-status .qr-code-container {
+  background: transparent !important;
+}
+app-status app-qrcode .qrcode-container {
+  background: var(--hb-whitesmoke);
+  border-radius: 16px;
+  padding: 10px;
+  display: inline-block;
+}
+app-status .font-monospace { color: var(--hb-text); }
+
+/* logs: stays dark in both modes so the coloured log text stays readable */
+app-status gridster-item#HomebridgeLogsWidgetComponent {
+  background: var(--hb-terminal) !important;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+app-status .widget-container-dark,
+app-status .terminal-title-dark,
+app-status #HomebridgeLogsWidgetComponent .terminal.xterm,
+app-status .xterm-viewport,
+app-status .xterm-scrollable-element {
+  background: transparent !important;
+}
+app-status .terminal-title-dark,
+app-status gridster-item#HomebridgeLogsWidgetComponent .drag-handler {
+  color: var(--hb-whitesmoke) !important;
+}
+
+/* item titles (Homebridge, Plugins, Node.js...) and small "Update" links */
+app-status gridster-item .card-link-title {
+  color: var(--hb-text) !important;
+}
+app-status gridster-item .btn-link.primary-text {
+  color: var(--hb-deep-purple) !important;
+  font-weight: 500;
+}
+body.dark-mode app-status gridster-item .btn-link.primary-text {
+  color: #cdb8ff !important;
+}
+
+/* footer */
+app-status a.grey-text { color: var(--hb-muted) !important; }
+
+/* ---------- Sign-in page ---------- */
+/* beats Homebridge's own ".config-ui-x-<theme> .login-container" colour */
+html body app-login .login-container.gradient {
+  background:
+    var(--hb-login-picture) center / cover no-repeat,
+    var(--hb-art) center / cover no-repeat,
+    var(--hb-page) !important;
+  align-items: center !important;
+  min-height: 100vh;
+  padding: 24px;
+}
+html body app-login .login-card.d-flex {
+  max-width: 420px;
+  padding: 36px 32px 28px !important;
+  border-radius: var(--hb-radius-panel) !important;
+  background: var(--hb-sheen), var(--hb-panel) !important;
+  border: 1px solid var(--hb-edge);
+  box-shadow: var(--hb-shadow) !important;
+  color: var(--hb-text) !important;
+}
+app-login h4 {
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+app-login .input-group {
+  background: var(--hb-input);
+  border: 1px solid var(--hb-edge);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+app-login .input-group:focus-within {
+  border-color: var(--hb-accent);
+  box-shadow: 0 0 0 4px rgba(75, 29, 149, 0.18);
+}
+app-login .input-group .custom-input,
+app-login .input-group .form-control,
+app-login .input-group .input-group-text {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--hb-text) !important;
+  min-height: 48px;
+}
+app-login .input-group .input-group-text { padding-left: 16px; padding-right: 4px; }
+html body app-login .login-card .input-group-text i { color: var(--hb-deep-purple) !important; }
+body.dark-mode app-login .login-card .input-group-text i { color: rgba(245, 245, 245, 0.8) !important; }
+html body app-login .login-card .form-control::placeholder { color: var(--hb-muted) !important; opacity: 1; }
+html body app-login .login-card .form-control { color: var(--hb-text) !important; }
+app-login #submit-button {
+  background: var(--hb-deep-purple) !important;
+  border: 0 !important;
+  color: var(--hb-whitesmoke) !important;
+  border-radius: 999px !important;
+  padding: 12px 36px !important;
+  font-family: var(--hb-font);
+  font-weight: 500;
+  text-transform: none !important;
+  letter-spacing: 0;
+  box-shadow: 0 8px 20px rgba(75, 29, 149, 0.30) !important;
+}
+body.dark-mode app-login #submit-button {
+  background: var(--hb-whitesmoke) !important;
+  color: var(--hb-deep-purple) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+}
+app-login #submit-button:disabled { opacity: 0.55; }
+
+/* ---------- If the browser can't blur, make glass a bit more solid ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body { --hb-panel: rgba(255, 255, 255, 0.82); }
+  body.dark-mode { --hb-panel: rgba(40, 20, 75, 0.9); }
+}
