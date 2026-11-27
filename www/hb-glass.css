@@ -15,7 +15,9 @@
 /* ---------- Colours ---------- */
 body {
   --hb-font: "HB Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --hb-purple: #4b1d95;
+  /* accent colour: follows Homebridge's Settings > Theme (see the list near the end) */
+  --hb-accent: #4b1d95;
+  --hb-accent-tint: #e2d6ff;
 
   /* the page behind everything */
   --hb-page: #ecebf1;
@@ -37,15 +39,16 @@ body {
   --hb-input-edge: rgba(23, 19, 31, 0.18);
 
   /* the selected tab and main buttons */
-  --hb-active-bg: var(--hb-purple);
+  --hb-active-bg: var(--hb-accent);
   --hb-active-text: #ffffff;
-  --hb-link: #4b1d95;
+  --hb-link: var(--hb-accent);
   --hb-code: #a3195b;
   --hb-ok: #1f7a46;
   --hb-warn: #8a5300;
   --hb-warn-bg: #ffb454;
-  --hb-focus: #4b1d95;
+  --hb-focus: var(--hb-accent);
 
+  --hb-spinner: var(--hb-accent);
   --hb-log-bg: rgba(16, 13, 22, 0.88);
   --hb-blur: blur(24px) saturate(140%);
   --hb-radius: 22px;
@@ -68,11 +71,12 @@ body.dark-mode {
   --hb-input-edge: rgba(255, 255, 255, 0.22);
   --hb-active-bg: #ffffff;
   --hb-active-text: #17131f;
-  --hb-link: #e2d6ff;
+  --hb-link: var(--hb-accent-tint);
   --hb-code: #ffa3d1;
   --hb-ok: #9ff0bf;
   --hb-warn: #ffd08a;
   --hb-focus: #ffffff;
+  --hb-spinner: #ffffff;
 }
 /* With a picture (or the dark artwork) the page is dark, so text on it is white.
    hb-glass.js adds hb-has-picture when a wallpaper is set. */
@@ -259,7 +263,7 @@ body.hb-has-picture app-layout {
 /* the white Homebridge logo sits in a deep purple circle */
 html body #sidebar .hb-logo-img,
 html body .m-header .hb-logo-img {
-  background: var(--hb-purple);
+  background: var(--hb-accent);
   border-radius: 50%;
   padding: 6px;
   width: 40px !important;
@@ -289,7 +293,7 @@ html body .m-header .hb-logo-img {
 }
 
 /* ---------- Pages other than Status: one frosted panel ---------- */
-html body app-layout > .content:not(:has(app-status)) > *:not(router-outlet) {
+html body app-layout > .content:not(:has(app-status)):not(:has(app-accessories)) > *:not(router-outlet) {
   display: block;
   background: var(--hb-tile);
   -webkit-backdrop-filter: var(--hb-blur);
@@ -301,7 +305,7 @@ html body app-layout > .content:not(:has(app-status)) > *:not(router-outlet) {
   color: var(--hb-text);
 }
 @media (max-width: 767.98px) {
-  html body app-layout > .content:not(:has(app-status)) > *:not(router-outlet) { padding: 20px 16px; border-radius: 22px; }
+  html body app-layout > .content:not(:has(app-status)):not(:has(app-accessories)) > *:not(router-outlet) { padding: 20px 16px; border-radius: 22px; }
 }
 
 /* pages with a big editor or terminal need a set height */
@@ -709,6 +713,155 @@ html body app-status .hb-glass-background-btn {
   text-transform: none !important;
 }
 
+/* ---------- Accessories: rooms on the picture, Home-app style tiles ---------- */
+html body app-layout .content app-accessories > .row.mb-3 h3.primary-text,
+html body app-layout .content app-accessories h5.room-title.primary-text {
+  color: var(--hb-on-bg) !important;
+  text-shadow: var(--hb-on-bg-shadow);
+}
+html body app-layout .content app-accessories h5.room-title.primary-text { font-size: 22px; font-weight: 700; padding: 8px 0 4px; }
+html body app-accessories .accessory-box-placeholder { display: none !important; }
+html body app-accessories .services-bag {
+  justify-content: flex-start !important;
+  gap: 12px;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+html body app-accessories .accessory-item {
+  position: relative;
+  width: 236px !important;
+  height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body app-accessories .accessory-item app-accessory-tile,
+html body app-accessories .accessory-item app-accessory-tile > * { display: block; height: 100%; }
+html body app-accessories .accessory-box {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  box-sizing: border-box;
+  border-radius: 20px !important;
+  background: var(--hb-tile) !important;
+  -webkit-backdrop-filter: var(--hb-blur);
+  backdrop-filter: var(--hb-blur);
+  border: 1px solid var(--hb-tile-edge) !important;
+  box-shadow: var(--hb-tile-shadow) !important;
+  color: var(--hb-text) !important;
+  transition: background-color 0.2s, transform 0.1s;
+}
+html body app-accessories .accessory-box.cursor-pointer:active { transform: scale(0.98); }
+html body app-accessories .accessory-box > .d-flex.flex-column {
+  display: grid !important;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-content: center;
+  align-items: center;
+  height: 100% !important;
+}
+html body app-accessories .accessory-svg {
+  grid-row: 1 / span 2;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+  border-radius: 50%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: var(--hb-line);
+}
+html body app-accessories .accessory-svg svg { width: 28px !important; height: 28px !important; }
+html body app-accessories .accessory-label {
+  grid-column: 2;
+  margin: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hb-text) !important;
+  font-family: var(--hb-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+html body app-accessories .accessory-label.grey-text,
+html body app-accessories .accessory-label:last-child {
+  color: var(--hb-muted) !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+/* a tile that is on turns bright, like the Home app */
+html body app-accessories .accessory-box.accessory-on {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+}
+html body app-accessories .accessory-box.accessory-on .accessory-label { color: #17131f !important; }
+html body app-accessories .accessory-box.accessory-on .accessory-label.grey-text,
+html body app-accessories .accessory-box.accessory-on .accessory-label:last-child { color: #4f4763 !important; }
+html body app-accessories .accessory-box.accessory-on .accessory-svg { background: color-mix(in srgb, var(--hb-accent) 16%, transparent); }
+/* light mode: tiles that are off are see-through grey, so "on" stands out */
+body:not(.dark-mode) app-accessories .accessory-box:not(.accessory-on) {
+  background: rgba(255, 255, 255, 0.66) !important;
+  box-shadow: none !important;
+}
+body:not(.dark-mode) app-accessories .accessory-box:not(.accessory-on) .accessory-label:last-child { color: #342d40 !important; }
+/* leave room for the edit handle */
+html body app-accessories .accessory-label { padding-right: 22px; }
+/* the small "edit" handle in the corner */
+html body app-accessories .manage-accessory-button {
+  position: absolute !important;
+  top: 6px !important;
+  right: 6px !important;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+}
+html body app-accessories .manage-accessory-button i { color: var(--hb-muted) !important; }
+html body app-accessories .accessory-item:has(.accessory-on) .manage-accessory-button i { color: #4f4763 !important; }
+@media (max-width: 600px) {
+  html body app-accessories .accessory-item { width: calc(50% - 6px) !important; }
+  html body app-accessories .accessory-box > .d-flex.flex-column { grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; }
+  html body app-accessories .accessory-svg { width: 36px !important; height: 36px !important; }
+  html body app-accessories .accessory-svg svg { width: 24px !important; height: 24px !important; }
+}
+
+/* ---------- Loading spinner: one clean ring in the accent colour ---------- */
+@keyframes hb-spin { to { transform: rotate(360deg); } }
+html body app-spinner .spinner-svg { display: none !important; }
+html body app-spinner .animate_loader {
+  width: 44px !important;
+  height: 44px !important;
+  margin: 48px auto !important;
+  border-radius: 50%;
+  border: 4px solid var(--hb-line);
+  border-top-color: var(--hb-spinner);
+  animation: hb-spin 0.8s linear infinite;
+}
+/* Font Awesome's dotted spinner becomes the same thin ring */
+html body .fa-spinner.fa-spin::before { content: "\f1ce"; }
+@media (prefers-reduced-motion: reduce) {
+  html body app-spinner .animate_loader { animation-duration: 2.4s; }
+}
+
+/* ---------- Accent colour: pick it in Homebridge, Settings > Theme ---------- */
+/* Each pair: the strong shade (white text on it passes AA) and a light tint for dark mode. */
+body.config-ui-x-purple, body.config-ui-x-dark-mode-purple { --hb-accent: #7b1fa2; --hb-accent-tint: #f1c9ff; }
+body.config-ui-x-indigo, body.config-ui-x-dark-mode-indigo { --hb-accent: #303f9f; --hb-accent-tint: #cdd3ff; }
+body.config-ui-x-blue, body.config-ui-x-dark-mode-blue { --hb-accent: #1565c0; --hb-accent-tint: #bcdcff; }
+body.config-ui-x-blue-grey, body.config-ui-x-dark-mode-blue-grey { --hb-accent: #455a64; --hb-accent-tint: #d3e0e6; }
+body.config-ui-x-cyan, body.config-ui-x-dark-mode-cyan { --hb-accent: #00697a; --hb-accent-tint: #b2f1fb; }
+body.config-ui-x-teal, body.config-ui-x-dark-mode-teal { --hb-accent: #00695c; --hb-accent-tint: #b2efe6; }
+body.config-ui-x-green, body.config-ui-x-dark-mode-green { --hb-accent: #2e7d32; --hb-accent-tint: #c3f0c5; }
+body.config-ui-x-brown, body.config-ui-x-dark-mode-brown { --hb-accent: #6d4c41; --hb-accent-tint: #f0d9cf; }
+body.config-ui-x-grey, body.config-ui-x-dark-mode-grey { --hb-accent: #4a4a4a; --hb-accent-tint: #e6e6e6; }
+body.config-ui-x-orange, body.config-ui-x-dark-mode-orange { --hb-accent: #b44b00; --hb-accent-tint: #ffd8b8; }
+body.config-ui-x-red, body.config-ui-x-dark-mode-red { --hb-accent: #c62828; --hb-accent-tint: #ffcdcd; }
+body.config-ui-x-pink, body.config-ui-x-dark-mode-pink { --hb-accent: #ad1457; --hb-accent-tint: #ffcce0; }
+
 /* ---------- Log colours: brighter, for the dark log boxes ---------- */
 html body .xterm .xterm-rows .xterm-fg-1,
 html body .xterm .xterm-rows .xterm-fg-9 { color: #ff8f8f !important; }
@@ -806,4 +959,4 @@ html body app-status #UpdateInfoWidgetComponent .btn-link,
 html body app-status #UpdateInfoWidgetComponent a {
   color: var(--hb-link) !important;
 }
-html body app-status #UpdateInfoWidgetComponent a.card-link-title { color: var(--hb-text) !important; }
+html body app-status #UpdateInfoWidgetComponent .card-link-title { color: var(--hb-text) !important; text-decoration: none !important; }

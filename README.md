@@ -6,6 +6,8 @@ A "Home app" style theme for the Homebridge UI on the Homebridge Raspberry Pi im
 - **A menu of rounded tabs** along the top: Status, Accessories, Plugins, Logs, Settings, then round buttons for the config editor, terminal, help, power and sign out.
 - **The Status page is tiles:** a summary at the top ("Everything's running · 5 bridges · 2 updates waiting"), then updates, bridges (tap one to restart it), system numbers, and the log.
 - **Every other page** sits on one frosted panel.
+- **Accessories** look like the Home app: wide tiles that turn bright when on.
+- **Pick your colour** in Homebridge, **Settings → Theme**. The tabs, buttons, links and loading spinner follow it (purple, blue, teal, green, orange, red, pink, grey and more).
 - Light and dark mode, with text contrast that meets the normal accessibility standard (WCAG AA).
 
 ![Preview](preview.png)
@@ -26,7 +28,7 @@ cd /tmp && curl -L https://github.com/phevenAm/homebridge-glass/archive/refs/hea
 
 Then refresh Homebridge in your browser.
 
-For the matching chart and QR colours, set **Settings → Theme** to **Deep Purple** in Homebridge.
+Your colour comes from **Settings → Theme** in Homebridge. For a colour that isn't in that list, copy the block at the bottom of `www/settings.example.css` into your `settings.css` on the Pi (`/usr/share/nginx/html/hb-glass/settings.css`).
 
 The Status page uses its own fixed layout, so Homebridge's lock/unlock layout buttons are hidden there.
 

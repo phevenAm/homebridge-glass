@@ -2,9 +2,10 @@
  * Homebridge Glass - your settings.
  * Change a line, save, then refresh the page in your browser.
  *
- * Pictures: upload one in Homebridge > Settings > Wallpaper.
- * It shows behind the glass on the sign-in page and the dashboard.
- * With no wallpaper uploaded you get the plain colours.
+ * Pictures: tap "Background" on the Status page (or Settings > Wallpaper).
+ * With no picture you get plain light grey (light mode) or artwork (dark mode).
+ *
+ * Accent colour: pick one in Homebridge, Settings > Theme. The theme follows it.
  */
 body {
   /* Dashboard picture. To turn it off, change the line to:  --hb-dashboard-picture: none;  */
@@ -13,3 +14,14 @@ body {
   /* Sign-in page picture. To turn it off, change the line to:  --hb-login-picture: none;  */
   --hb-login-picture: url("/hb-glass/wallpaper.jpg");
 }
+
+/* Your own accent colour instead of the Theme setting: remove the two slashes and
+   stars around the block below and change the colours.
+   --hb-accent: buttons and the selected tab in light mode (white text sits on it).
+   --hb-accent-tint: links in dark mode (a pale version of the same colour). */
+/*
+html body {
+  --hb-accent: #1565c0;
+  --hb-accent-tint: #bcdcff;
+}
+*/
