@@ -1,7 +1,6 @@
 """Original abstract artwork for the theme's dark mode.
 
-Dark navy base with soft flowing ribbons (pink, magenta, violet, cyan) and a
-few glassy spheres. Fixed seed, so it can be rebuilt exactly.
+Dark navy base with soft flowing ribbons (pink, magenta, violet, cyan). Fixed seed, so it can be rebuilt exactly.
 """
 import sys
 import numpy as np
@@ -57,31 +56,7 @@ for cx, cy, r, color, s in [(0.83, 0.30, 0.20, '#d8207f', 0.55), (0.22, 0.62, 0.
 
 img = blur(np.clip(img, 0, 1), 40)
 
-# spheres: a few glassy bubbles, some in focus, some out of focus
 rng = np.random.default_rng(5)
-def sphere(img, cx, cy, r, color, alpha):
-    d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / r
-    inside = np.clip((1 - d) * r / 2.5, 0, 1)
-    shade = mix(rgb(color) * 1.25, rgb(color) * 0.45, np.clip(d, 0, 1)[..., None] ** 1.5)
-    hl = np.exp(-(((xx - (cx - r * 0.35)) ** 2 + (yy - (cy - r * 0.4)) ** 2) / (r * 0.28) ** 2))
-    rim = np.exp(-((d - 0.95) / 0.05) ** 2) * 0.5
-    a = (inside * alpha)[..., None]
-    img = img * (1 - a) + np.clip(shade + (hl * 0.6 + rim)[..., None], 0, 1) * a
-    return img
-
-near = img.copy()
-for cx, cy, r, c in [(0.20, 0.08, 46, '#ff5a8a'), (0.30, 0.13, 22, '#ff7aa0'), (0.31, 0.36, 34, '#29b8f0'),
-                     (0.97, 0.52, 26, '#ff3d7f'), (0.50, 0.06, 60, '#7a2ff2')]:
-    near = sphere(near, cx * W, cy * H, r * 1.4, c, 0.95)
-far = img.copy()
-for cx, cy, r, c in [(0.18, 0.72, 70, '#e2238c'), (0.40, 0.92, 55, '#c2186f'), (0.88, 0.95, 80, '#7a2ff2')]:
-    far = sphere(far, cx * W, cy * H, r * 1.4, c, 0.7)
-far = blur(far, 18)
-mask = np.zeros((H, W), np.float32)
-for cx, cy, r, c in [(0.18, 0.72, 70, ''), (0.40, 0.92, 55, ''), (0.88, 0.95, 80, '')]:
-    mask = np.maximum(mask, np.clip(1.3 - np.sqrt((xx - cx * W) ** 2 + (yy - cy * H) ** 2) / (r * 1.4 + 30), 0, 1))
-mask = blur(np.repeat(mask[..., None], 3, 2), 12)[..., 0]
-img = near * (1 - mask[..., None]) + far * mask[..., None]
 
 # gentle vignette and grain
 d = np.sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2)
