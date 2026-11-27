@@ -498,3 +498,25 @@ html body app-layout .content .card-link-title {
   color: var(--hb-text) !important;
   text-decoration: none !important;
 }
+
+/* ---------- Centre the sidebar and the page panel on the screen (desktop) ---------- */
+@media (min-width: 768px) {
+  html body app-layout {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;   /* short pages sit in the middle; long pages scroll as normal */
+  }
+  html body app-layout > .content {
+    flex: 0 0 auto;
+  }
+  html body #sidebar {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    overflow-x: hidden !important;  /* no sideways scrollbar under the icons */
+  }
+}
+/* Terminal box: keep it inside the panel's padding on the right */
+html body app-layout > .content app-terminal > .d-flex {
+  width: 100% !important;
+  max-width: 100% !important;
+}
