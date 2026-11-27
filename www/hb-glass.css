@@ -409,3 +409,17 @@ html body [tabindex]:focus-visible {
   body { --hb-panel: #ffffff; --hb-card: #ffffff; }
   body.dark-mode { --hb-panel: #11132a; --hb-card: #191c38; }
 }
+
+/* "Background" button on the Status page (added by hb-glass.js) */
+html body app-status .hb-glass-background-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  vertical-align: top;
+  border-radius: 999px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  text-transform: none !important;
+  font-family: var(--hb-font);
+  font-weight: 500;
+}

@@ -5,7 +5,7 @@ A frosted glass theme for the Homebridge UI on the Homebridge Raspberry Pi image
 - **Light mode:** plain whitesmoke, white glass panels.
 - **Dark mode:** near-black navy with colourful artwork behind dark glass.
 - Deep purple for small accents.
-- **Your own picture:** upload one in Homebridge, **Settings → Wallpaper**. It shows behind the glass on the sign-in page and the dashboard, in both modes.
+- **Your own picture:** tap **Background** at the top of the Status page (or go to **Settings → Wallpaper**). It shows behind the glass on the sign-in page and the dashboard, in both modes.
 
 This version styles the sign-in page, the sidebar and the Status page. Other pages keep Homebridge's own look inside the glass panel for now.
 
@@ -31,7 +31,7 @@ For the matching chart and QR colours, set **Settings → Theme** to **Deep Purp
 
 ## Pictures
 
-- Upload or remove a picture in Homebridge, **Settings → Wallpaper**.
+- Upload or remove a picture: tap **Background** at the top of the Status page. It opens **Settings → Wallpaper**.
 - Picture on the sign-in page but not the dashboard:
 
   ```sh

@@ -27,7 +27,7 @@ nginx_ok() { $NGINX -t >/dev/null 2>&1; }
 
 copy_files() {
   mkdir -p "$WWW/fonts"
-  cp "$HERE/www/hb-glass.css" "$HERE/www/dark-art.webp" "$WWW/"
+  cp "$HERE/www/hb-glass.css" "$HERE/www/hb-glass.js" "$HERE/www/dark-art.webp" "$WWW/"
   cp "$HERE/www/fonts/"* "$WWW/fonts/"
   # keep your settings when updating
   [ -f "$WWW/settings.css" ] || cp "$HERE/www/settings.example.css" "$WWW/settings.css"
