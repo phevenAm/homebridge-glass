@@ -26,9 +26,10 @@ need_root() { [ "$(id -u)" -eq 0 ] || fail "run it with sudo, for example:  sudo
 nginx_ok() { $NGINX -t >/dev/null 2>&1; }
 
 copy_files() {
-  mkdir -p "$WWW/fonts"
+  mkdir -p "$WWW/fonts" "$WWW/icons"
   cp "$HERE/www/hb-glass.css" "$HERE/www/hb-glass.js" "$HERE/www/dark-art.webp" "$WWW/"
   cp "$HERE/www/fonts/"* "$WWW/fonts/"
+  cp "$HERE/www/icons/"* "$WWW/icons/"
   # keep your settings when updating
   [ -f "$WWW/settings.css" ] || cp "$HERE/www/settings.example.css" "$WWW/settings.css"
   chmod -R a+rX "$WWW"

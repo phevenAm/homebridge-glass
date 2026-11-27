@@ -24,6 +24,28 @@
       .catch(function () {});
   }
 
+  /* ---------- Browser tab icon in your accent colour ---------- */
+  var lastAccent = null;
+  function updateTabIcon() {
+    var accent = getComputedStyle(document.body).getPropertyValue("--hb-accent").trim();
+    if (!/^#[0-9a-fA-F]{3,8}$/.test(accent) || accent === lastAccent) return;
+    lastAccent = accent;
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+      '<rect width="64" height="64" rx="15" fill="' + accent + '"/>' +
+      '<path d="M32 13.5 51.5 29.6V48.5a3 3 0 0 1-3 3H38.5V40.5a6.5 6.5 0 0 0-13 0v11H15.5a3 3 0 0 1-3-3V29.6Z" ' +
+      'fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+    var link = document.getElementById("hb-glass-tab-icon");
+    if (!link) {
+      link = document.createElement("link");
+      link.id = "hb-glass-tab-icon";
+      link.rel = "icon";
+      link.type = "image/svg+xml";
+      document.head.appendChild(link);
+    }
+    link.href = "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+
   /* ---------- "Background" button ---------- */
   function openWallpaperSetting() {
     // Move inside the app (no page reload, so you stay signed in).
@@ -123,6 +145,7 @@
     requestAnimationFrame(function () {
       queued = false;
       addButton();
+      updateTabIcon();
       updateHero();
       nudgeLayout();
     });

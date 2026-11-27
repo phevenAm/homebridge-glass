@@ -8,6 +8,7 @@ A "Home app" style theme for the Homebridge UI on the Homebridge Raspberry Pi im
 - **Every other page** sits on one frosted panel.
 - **Accessories** look like the Home app: wide tiles that turn bright when on.
 - **Pick your colour** in Homebridge, **Settings → Theme**. The tabs, buttons, links and loading spinner follow it (purple, blue, teal, green, orange, red, pink, grey and more).
+- **Its own icon** in the browser tab and on your home screen: a white house on your accent colour.
 - Light and dark mode, with text contrast that meets the normal accessibility standard (WCAG AA).
 
 ![Preview](preview.png)
@@ -59,3 +60,4 @@ This puts nginx back exactly as it was.
 
 - Font: Inter by the Inter Project Authors, SIL Open Font License 1.1 (`www/fonts/OFL.txt`).
 - Dark mode artwork: original, made with `scripts/make_dark_art.py`.
+- Icon: original (`www/icons/`).
