@@ -1,13 +1,12 @@
 # Homebridge Glass
 
-A frosted glass theme for the Homebridge UI on the Homebridge Raspberry Pi image.
+A "Home app" style theme for the Homebridge UI on the Homebridge Raspberry Pi image.
 
-- **Light mode:** plain whitesmoke, white glass panels.
-- **Dark mode:** near-black navy with colourful artwork behind dark glass.
-- Deep purple for small accents.
-- **Your own picture:** tap **Background** at the top of the Status page (or go to **Settings → Wallpaper**). It shows behind the glass on the sign-in page and the dashboard, in both modes.
-
-This version styles the sign-in page, the sidebar and the Status page. Other pages keep Homebridge's own look inside the glass panel for now.
+- **Your picture fills the screen.** Upload one with the **Background** button at the top of the Status page (or **Settings → Wallpaper**). Without one you get plain light grey in light mode and colourful artwork in dark mode.
+- **A menu of rounded tabs** along the top: Status, Accessories, Plugins, Logs, Settings, then round buttons for the config editor, terminal, help, power and sign out.
+- **The Status page is tiles:** a summary at the top ("Everything's running · 5 bridges · 2 updates waiting"), then updates, bridges (tap one to restart it), system numbers, and the log.
+- **Every other page** sits on one frosted panel.
+- Light and dark mode, with text contrast that meets the normal accessibility standard (WCAG AA).
 
 ![Preview](preview.png)
 
@@ -28,6 +27,8 @@ cd /tmp && curl -L https://github.com/phevenAm/homebridge-glass/archive/refs/hea
 Then refresh Homebridge in your browser.
 
 For the matching chart and QR colours, set **Settings → Theme** to **Deep Purple** in Homebridge.
+
+The Status page uses its own fixed layout, so Homebridge's lock/unlock layout buttons are hidden there.
 
 ## Pictures
 
@@ -54,5 +55,5 @@ This puts nginx back exactly as it was.
 
 ## Credits
 
-- Font: Poppins by the Poppins Project Authors, SIL Open Font License 1.1 (`www/fonts/OFL.txt`).
+- Font: Inter by the Inter Project Authors, SIL Open Font License 1.1 (`www/fonts/OFL.txt`).
 - Dark mode artwork: original, made with `scripts/make_dark_art.py`.
