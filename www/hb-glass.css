@@ -20,12 +20,12 @@ body {
 
   --hb-page: var(--hb-whitesmoke);
   --hb-text: #1d1430;
-  --hb-muted: rgba(29, 20, 48, 0.58);
+  --hb-muted: #4f4763;          /* 7:1 on white, AA for small text */
   --hb-accent: var(--hb-deep-purple);
   --hb-accent-text: var(--hb-whitesmoke);
 
   --hb-panel: rgba(255, 255, 255, 0.30);
-  --hb-card: rgba(255, 255, 255, 0.78);
+  --hb-card: rgba(255, 255, 255, 0.86);
   --hb-card-hover: rgba(255, 255, 255, 0.95);
   --hb-edge: rgba(255, 255, 255, 0.95);
   --hb-card-edge: rgba(29, 20, 48, 0.07);
@@ -51,20 +51,20 @@ body.dark-mode {
   --hb-page: #070a17;
   --hb-art: url("dark-art.webp");
   --hb-text: var(--hb-whitesmoke);
-  --hb-muted: rgba(245, 245, 245, 0.64);
+  --hb-muted: #d4d2e0;          /* solid, not see-through */
   --hb-accent: #6a35d0;
   --hb-accent-text: var(--hb-whitesmoke);
 
-  --hb-panel: rgba(16, 18, 38, 0.30);
-  --hb-card: rgba(255, 255, 255, 0.07);
-  --hb-card-hover: rgba(255, 255, 255, 0.13);
+  --hb-panel: rgba(10, 12, 28, 0.50);
+  --hb-card: rgba(12, 14, 32, 0.66);   /* dark enough that the artwork can't wash out text */
+  --hb-card-hover: rgba(30, 32, 58, 0.78);
   --hb-edge: rgba(255, 255, 255, 0.16);
   --hb-line: rgba(255, 255, 255, 0.09);
-  --hb-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%);
+  --hb-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%);
   --hb-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 20px 50px rgba(0, 0, 0, 0.40);
   --hb-input: rgba(255, 255, 255, 0.08);
   --hb-terminal: rgba(5, 6, 15, 0.55);
-  --hb-card-edge: rgba(255, 255, 255, 0.12);
+  --hb-card-edge: rgba(255, 255, 255, 0.16);
   --hb-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
   --hb-blur: blur(30px) saturate(140%);
 }
@@ -377,10 +377,35 @@ body.dark-mode app-login #submit-button {
   color: var(--hb-deep-purple) !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
 }
-app-login #submit-button:disabled { opacity: 0.55; }
+app-login #submit-button:disabled { opacity: 0.8; }
 
 /* ---------- If the browser can't blur, make glass a bit more solid ---------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body { --hb-panel: rgba(255, 255, 255, 0.82); }
   body.dark-mode { --hb-panel: rgba(40, 20, 75, 0.9); }
+}
+
+/* ---------- Accessibility ---------- */
+/* Grey labels under the numbers (Load, Total, Server...) */
+html body app-status .grey-text,
+html body app-status .widget-value-label { color: var(--hb-muted) !important; }
+
+/* A clear ring around whatever has keyboard focus */
+body { --hb-focus: #4b1d95; }
+body.dark-mode { --hb-focus: #f5f5f5; }
+html body a:focus-visible,
+html body button:focus-visible,
+html body input:focus-visible,
+html body select:focus-visible,
+html body textarea:focus-visible,
+html body [tabindex]:focus-visible {
+  outline: 3px solid var(--hb-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* People who ask for less transparency get solid panels */
+@media (prefers-reduced-transparency: reduce) {
+  body { --hb-panel: #ffffff; --hb-card: #ffffff; }
+  body.dark-mode { --hb-panel: #11132a; --hb-card: #191c38; }
 }
