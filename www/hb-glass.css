@@ -24,7 +24,7 @@ body {
   --hb-accent: var(--hb-deep-purple);
   --hb-accent-text: var(--hb-whitesmoke);
 
-  --hb-panel: rgba(255, 255, 255, 0.30);
+  --hb-panel: rgba(255, 255, 255, 0.80); /* solid enough for dark text over any picture */
   --hb-card: rgba(255, 255, 255, 0.86);
   --hb-card-hover: rgba(255, 255, 255, 0.95);
   --hb-edge: rgba(255, 255, 255, 0.95);
@@ -55,7 +55,7 @@ body.dark-mode {
   --hb-accent: #6a35d0;
   --hb-accent-text: var(--hb-whitesmoke);
 
-  --hb-panel: rgba(10, 12, 28, 0.50);
+  --hb-panel: rgba(10, 12, 28, 0.74);   /* solid enough for white text over any picture */
   --hb-card: rgba(12, 14, 32, 0.66);   /* dark enough that the artwork can't wash out text */
   --hb-card-hover: rgba(30, 32, 58, 0.78);
   --hb-edge: rgba(255, 255, 255, 0.16);
@@ -98,20 +98,23 @@ app-layout > .content {
   #sidebar {
     top: 16px !important;
     left: 16px !important;
-    height: calc(100vh - 32px) !important;
+    height: auto !important;          /* fit the icons, not the whole screen */
+    bottom: auto !important;
+    max-height: calc(100vh - 32px) !important;
+    overflow-y: auto !important;
     border-radius: 32px !important;
     background: var(--hb-sheen), var(--hb-panel) !important;
     border: 1px solid var(--hb-edge) !important;
     box-shadow: var(--hb-shadow) !important;
-    overflow: hidden !important;
   }
   #sidebar .header {
     background: transparent !important;
   }
   app-layout > .content {
     margin: 16px 16px 16px 92px !important;
-    height: calc(100vh - 32px) !important;
-    overflow-y: auto;
+    height: auto !important;          /* fit the page content */
+    min-height: 0 !important;
+    overflow: visible !important;
     padding: 28px 28px 16px !important;
     border-radius: var(--hb-radius-panel);
     background: var(--hb-sheen), var(--hb-panel);
@@ -422,4 +425,76 @@ html body app-status .hb-glass-background-btn {
   text-transform: none !important;
   font-family: var(--hb-font);
   font-weight: 500;
+}
+
+/* ---------- Readable text on every page ---------- */
+body {
+  --hb-link: #4b1d95;
+  --hb-code: #a3195b;
+}
+body.dark-mode {
+  --hb-link: #e2d6ff;
+  --hb-code: #ffa3d1;
+}
+/* Page and section headings were purple: now the normal text colour */
+html body app-layout .content .primary-text,
+html body app-layout .content .disclosure-toggle,
+html body app-layout .content h1,
+html body app-layout .content h2,
+html body app-layout .content h3,
+html body app-layout .content h4,
+html body app-layout .content h5,
+html body app-layout .content h6 {
+  color: var(--hb-text) !important;
+}
+/* Grey help text */
+html body app-layout .content .grey-text,
+html body app-layout .content .text-muted,
+html body app-layout .content .form-text,
+html body app-layout .content small.grey-text,
+html body .modal .grey-text,
+html body .modal .text-muted {
+  color: var(--hb-muted) !important;
+}
+/* Links: readable colour and underlined, so they don't rely on colour alone */
+html body app-layout .content a:not(.btn):not(.dropdown-item),
+html body app-layout .content .btn-link {
+  color: var(--hb-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+html body app-layout .content code {
+  color: var(--hb-code) !important;
+}
+/* Icon buttons (search, filters, help) */
+html body app-layout .content .btn-elegant {
+  background: var(--hb-card) !important;
+  border: 1px solid var(--hb-card-edge) !important;
+  box-shadow: none !important;
+}
+html body app-layout .content .btn-elegant,
+html body app-layout .content .btn-elegant i {
+  color: var(--hb-text) !important;
+}
+
+/* Log colours: the dark reds, blues and greys were hard to read on the dark log box */
+html body .xterm .xterm-rows .xterm-fg-1,
+html body .xterm .xterm-rows .xterm-fg-9 { color: #ff8f8f !important; }
+html body .xterm .xterm-rows .xterm-fg-2,
+html body .xterm .xterm-rows .xterm-fg-10 { color: #9be86b !important; }
+html body .xterm .xterm-rows .xterm-fg-3,
+html body .xterm .xterm-rows .xterm-fg-11 { color: #ffd66b !important; }
+html body .xterm .xterm-rows .xterm-fg-4,
+html body .xterm .xterm-rows .xterm-fg-12 { color: #8fb8ff !important; }
+html body .xterm .xterm-rows .xterm-fg-5,
+html body .xterm .xterm-rows .xterm-fg-13 { color: #f0a0ff !important; }
+html body .xterm .xterm-rows .xterm-fg-6,
+html body .xterm .xterm-rows .xterm-fg-14 { color: #6fe3e3 !important; }
+html body .xterm .xterm-rows .xterm-fg-8 { color: #c2c2cc !important; }
+html body .xterm .xterm-rows .xterm-dim { opacity: 1 !important; }
+/* Item names on the Status cards are links too, but read as titles: no underline */
+html body app-layout .content a.card-link-title,
+html body app-layout .content .card-link-title {
+  color: var(--hb-text) !important;
+  text-decoration: none !important;
 }

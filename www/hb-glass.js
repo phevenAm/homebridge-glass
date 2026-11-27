@@ -45,10 +45,46 @@
     spot.insertBefore(button, spot.firstChild);
   }
 
-  // The app swaps pages without reloading, so keep checking for the Status page.
-  new MutationObserver(addButton).observe(document.documentElement, {
+  // The Status widgets are placed with absolute positions, so their box has no
+  // height of its own. Give it the height of the widgets, so the glass panel
+  // around them fits the content instead of filling the whole screen.
+  function fitStatusGrid() {
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    var grid = document.querySelector("app-status gridster");
+    if (!grid) return;
+    var items = grid.querySelectorAll("gridster-item");
+    if (!items.length) return;
+    var top = grid.getBoundingClientRect().top;
+    var bottom = 0;
+    for (var i = 0; i < items.length; i++) {
+      bottom = Math.max(bottom, items[i].getBoundingClientRect().bottom - top);
+    }
+    // While the layout is unlocked for editing, leave room to drag widgets down.
+    var editing = !!document.querySelector("app-status button[aria-label='Lock']:not([disabled])");
+    var height = Math.ceil(bottom + (editing ? 300 : 8)) + "px";
+    if (grid.style.height !== height) {
+      grid.style.setProperty("height", height, "important");
+    }
+  }
+
+  var queued = false;
+  function update() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      addButton();
+      fitStatusGrid();
+    });
+  }
+
+  // The app swaps pages and moves widgets without reloading, so keep watching.
+  new MutationObserver(update).observe(document.documentElement, {
     childList: true,
     subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "disabled"],
   });
-  addButton();
+  window.addEventListener("resize", update);
+  update();
 })();
