@@ -94,14 +94,27 @@ html, body {
 body { color: var(--hb-text); }
 app-layout {
   display: flow-root; /* stops the content's top margin leaking out above the picture */
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
-  background: var(--hb-page) fixed;
+  background: transparent;
 }
-body.dark-mode app-layout {
-  background: var(--hb-scrim) fixed, var(--hb-art) center / cover fixed no-repeat, var(--hb-page);
+/* The picture sits on its own layer, pinned to the screen: exactly the size of
+   the window, and it stays still while the page scrolls (also on iPad/iPhone,
+   which ignore "background-attachment: fixed"). */
+app-layout::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--hb-page);
 }
-body.hb-has-picture app-layout {
-  background: var(--hb-scrim) fixed, var(--hb-dashboard-picture) center / cover fixed no-repeat, var(--hb-page);
+body.dark-mode app-layout::before {
+  background: var(--hb-scrim), var(--hb-art) center / cover no-repeat, var(--hb-page);
+}
+body.hb-has-picture app-layout::before {
+  background: var(--hb-scrim), var(--hb-dashboard-picture) center / cover no-repeat, var(--hb-page);
 }
 
 /* ---------- Top menu: one row of rounded tabs (tablet and desktop) ---------- */
